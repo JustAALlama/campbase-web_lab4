@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 
 # CampBase
@@ -27,3 +28,6 @@ campbase-web/
 ├── application.html     # Реєстрація та подача заявки на платформі
 └── README.md            # Опис проєкту та документація репозиторію
 
+=======
+# campbase-web_lab4
+>>>>>>> bbeead4af6f048d1d8f6629a064ae11d063ed844
