@@ -17,8 +17,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(253, 250, 245, 0.96);
-  backdrop-filter: blur(8px);
+  background-color: var(--bg-page);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -26,21 +25,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   min-height: 72px;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .nav-list {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -83,7 +83,6 @@
   margin: 0;
 }
 
-/* Планшети */
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -94,7 +93,6 @@
   }
 }
 
-/* Мобільні пристрої */
 @media (max-width: 680px) {
   .cards-grid {
     grid-template-columns: 1fr;

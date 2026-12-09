@@ -5,6 +5,7 @@
   color: var(--text-main);
   border-left: 4px solid var(--accent-orange);
   padding-left: 10px;
+  white-space: nowrap;
 }
 
 .brand:hover {
@@ -17,10 +18,12 @@
   border-radius: var(--radius-sm);
   font-weight: 500;
   color: var(--text-main);
+  white-space: nowrap;
 }
 
 .nav-list a:hover,
-.nav-list a.active {
+.nav-list a.active,
+.nav-list a.nav-js-hover {
   background-color: var(--accent-orange-soft);
   color: var(--accent-orange);
 }
@@ -49,7 +52,9 @@
   box-shadow: var(--shadow-card);
 }
 
-.btn {
+.btn,
+a.btn,
+button.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,14 +66,39 @@
   font-family: "Rubik", sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn:hover {
+.btn:hover,
+a.btn:hover,
+button.btn:hover,
+body.dark-theme .btn:hover,
+body.dark-theme a.btn:hover,
+body.dark-theme button.btn:hover {
   background-color: var(--accent-blue-hover);
   color: #ffffff;
   transform: translateY(-1px);
+}
+
+.btn-secondary,
+a.btn-secondary,
+button.btn-secondary {
+  background-color: var(--bg-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover,
+a.btn-secondary:hover,
+button.btn-secondary:hover,
+body.dark-theme .btn-secondary:hover,
+body.dark-theme a.btn-secondary:hover,
+body.dark-theme button.btn-secondary:hover {
+  background-color: var(--accent-orange-soft);
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
 }
 
 /* Спадне меню «Інформація» */
@@ -90,6 +120,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .dropdown-toggle:hover {
@@ -129,32 +160,35 @@
 }
 
 .dropdown-menu a:hover,
-.dropdown-menu a.active {
+.dropdown-menu a.active,
+.dropdown-menu a.nav-js-hover {
   background-color: var(--accent-orange-soft);
   color: var(--accent-orange);
 }
 
-/* Бургер-кнопка для мобільного меню */
+/* Бургер-кнопка (прихована на десктопі) */
 .burger-btn {
   display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 9px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-surface);
-  cursor: pointer;
 }
 
-.burger-btn span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background-color: var(--text-main);
-  border-radius: 2px;
+/* Акордеон «Показати більше» всередині картки */
+.card-accordion-wrap {
+  margin-top: 14px;
+}
+
+.card-more-btn {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.accordion-panel {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-alt);
+  border-left: 3px solid var(--accent-turquoise);
+  color: var(--text-main);
+  font-size: 0.92rem;
 }
 
 /* Форми та клієнтська валідація */
@@ -184,7 +218,7 @@
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   color: var(--text-main);
   font-family: inherit;
   font-size: 1rem;
@@ -198,9 +232,9 @@
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
 }
 
-.form-box.was-validated :is(input, select, textarea):invalid {
-  border-color: var(--danger);
-  background-color: var(--danger-bg);
+.field-invalid {
+  border-color: var(--danger) !important;
+  background-color: var(--danger-bg) !important;
 }
 
 .error-text {
@@ -210,19 +244,40 @@
   color: var(--danger);
 }
 
-.form-box.was-validated :is(input, select, textarea):invalid ~ .error-text {
+.error-text.is-visible {
   display: block;
 }
 
-.form-note {
-  margin-top: 14px;
-  font-weight: 500;
-  color: var(--accent-turquoise);
+.form-result-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-turquoise);
+  background-color: rgba(13, 148, 136, 0.1);
+  font-size: 0.95rem;
 }
 
 @media (max-width: 680px) {
   .burger-btn {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    cursor: pointer;
+  }
+
+  .burger-btn span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: var(--text-main);
+    border-radius: 2px;
   }
 
   .dropdown-menu {
